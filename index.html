@@ -17,7 +17,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#how" data-t="skip">Skip to how it works</a>
@@ -28,7 +28,7 @@
     <a href="#how" data-t="navHow">How it works</a>
     <a href="#worlds" data-t="navWorlds">Worlds</a>
     <a href="#endless" data-t="navEndless">Endless</a>
-    <a class="lang" id="lang" href="#he" lang="he" hreflang="he">עברית</a>
+    <label class="lang"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c5 5.5 5 13.5 0 19M12 2.5c-5 5.5-5 13.5 0 19"/></svg><select id="lang" aria-label="Language"></select></label>
   </nav>
   <div class="stage">
     <div class="pitch">
@@ -52,7 +52,7 @@
     <article><div class="demo" data-demo="slide" aria-hidden="true"></div><h3 data-t="s1h">Slide a line</h3><p data-t="s1p">Every gem in the row or column moves one step. The one that leaves comes back on the other side.</p></article>
     <article><div class="demo" data-demo="match" aria-hidden="true"></div><h3 data-t="s2h">Match 4 or more</h3><p data-t="s2p">Four of a colour in a line clear, across or down. New gems grow in and can set off a chain.</p></article>
     <article><div class="demo" data-demo="make" aria-hidden="true"></div><h3 data-t="s3h">Line up 6 for a Prism</h3><p data-t="s3p">Exactly six matching gems leave a Prism behind. It joins a line of any colour.</p></article>
-    <article><div class="demo" data-demo="fire" aria-hidden="true"></div><h3 data-t="s4h">Set it off</h3><p data-t="s4p">A line through a Prism clears from edge to edge. With 4 matching gems beside it, it takes the row and the column.</p></article>
+    <article><div class="demo" data-demo="fire" aria-hidden="true"></div><h3 data-t="s4h">Set it off</h3><p data-t="s4p">A line through a Prism clears from edge to edge. With 4 matching gems beside it, it clears the row and the column.</p></article>
   </div>
 </section>
 
@@ -71,7 +71,7 @@
       <label for="day" data-t="dayLabel">Drag the sun</label>
       <input type="range" id="day" min="0" max="100" value="18">
       <p class="mood" id="mood" aria-live="off"></p>
-      <p data-t="surgeP">Keep going long enough and a Surge arrives: for 15 swipes misses cost more, and big matches pay more.</p>
+      <p data-t="surgeP">Keep going long enough and a Surge arrives: for 15 swipes, misses cost more and big matches pay more.</p>
     </div>
   </div>
 </section>
@@ -86,9 +86,10 @@
 </main>
 
 <footer>
-  <p><a href="slidelines-privacy/" data-t="privacy">Privacy policy</a><a href="mailto:ofirstudio.support@gmail.com" data-t="support">Support</a><a href="mailto:ofirstudio.support@gmail.com">ofirstudio.support@gmail.com</a></p>
+  <p><a href="slidelines-privacy/" data-t="privacy">Privacy policy</a><a href="mailto:support@slidelines.com" data-t="support">Support</a><a href="mailto:support@slidelines.com">support@slidelines.com</a></p>
   <p>© 2026 Ofir Goren</p>
 </footer>
-<script src="main.js"></script>
+<script src="words.js?v=2"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>

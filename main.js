@@ -6,42 +6,30 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const make = (cls, parent, tag = 'i') => { const e = document.createElement(tag); e.className = cls; parent?.append(e); return e; };
 
 /* ---------------------------------------------------------------- words */
-const WORLDS = [['Sky Islands', 'איי השמיים'], ['Coastal Cliffs', 'צוקי החוף'], ['Blossom Gardens', 'גני הפריחה'], ['Jungle Ruins', 'חורבות הג׳ונגל'], ['Desert Oasis', 'נווה המדבר'], ['Starlight Observatory', 'מצפה הכוכבים'], ['Moonlit Palace', 'ארמון הירח'], ['Frozen Peaks', 'הפסגות הקפואות'], ['Volcano Keep', 'מצודת הגעש'], ['Crystal Caverns', 'מערות הבדולח']];
-const HE = {
-  title: 'Slide Lines: משחק חידה של אבני חן', skip: 'דילוג להסבר', navHow: 'איך משחקים', navWorlds: 'העולמות', navEndless: 'אינסופי',
-  h1: 'מזיזים. מתאימים. זוהרים!', lead: 'מחליקים שורה או עמודה שלמה. מסדרים 4 אבנים או יותר בקו, והן מתפוצצות באור.',
-  get: 'להורדה ב-App Store', free: 'חינם לאייפון ולאייפד. המשחק כולל פרסומות.', try: 'קדימה, החליקו על הלוח!', score: 'ניקוד',
-  boardLabel: 'לוח Slide Lines שאפשר לשחק בו. מקשי החצים בוחרים אבן, Shift עם חץ מזיז את השורה או העמודה שלה.',
-  howTitle: 'מהלך אחד. אינסוף דרכים להשתמש בו.',
-  s1h: 'מזיזים קו', s1p: 'כל האבנים בשורה או בעמודה זזות צעד אחד. האבן שיוצאת מצד אחד חוזרת מהצד השני.',
-  s2h: 'מתאימים 4 או יותר', s2p: 'ארבע אבנים מאותו צבע בקו נעלמות, לרוחב או לאורך. אבנים חדשות צומחות במקומן ויכולות להצית שרשרת.',
-  s3h: '6 בקו יוצרות פריזמה', s3p: 'בדיוק שש אבנים תואמות משאירות אחריהן פריזמה. היא מצטרפת לקו מכל צבע.',
-  s4h: 'מפעילים אותה', s4p: 'קו שעובר בפריזמה מתנקה מקצה לקצה. עם 4 אבנים תואמות לצידה היא מנקה גם את השורה וגם את העמודה.',
-  worldsTitle: '200 שלבים ב-10 עולמות', worldsP: 'מאירים תאים זוהרים, אוספים אבנים ויוצרים פריזמות. מי שמסיים בפחות החלקות זוכה בכל 3 הכוכבים.',
-  endTitle: 'כמה רחוק תגיעו?', endP: 'במצב האינסופי, כל החלקה שלא מנקה כלום מעלה את הלחץ, והיום מתקרב לסופו. התאמות טובות מחזירות זמן. כשהלחץ מתמלא, המשחק נגמר.',
-  dayLabel: 'גררו את השמש', surgeP: 'מי שמחזיק מעמד מספיק זמן פוגש גל לחץ: במשך 15 החלקות הטעויות עולות יותר, וההתאמות הגדולות משתלמות יותר.',
-  lastTitle: 'ההחלקה הבאה מחכה לכם', where: 'זמין ב-13 שפות. הזמינות משתנה בין מדינות.', privacy: 'מדיניות פרטיות', support: 'תמיכה',
-};
-const MOODS = { en: ['Bright morning. Plenty of room.', 'Afternoon. Keep matching.', 'Sunset! You need a big clear.', 'One more miss and it’s night.', 'Night. Run over!'], he: ['בוקר בהיר. יש המון זמן.', 'אחר הצהריים. ממשיכים להתאים.', 'שקיעה! צריך התאמה גדולה.', 'עוד טעות אחת ויורד הלילה.', 'לילה. המשחק נגמר!'] };
-const EN = { title: document.title };
-$$('[data-t]').forEach((e) => { EN[e.dataset.t] = e.textContent; });
-EN.boardLabel = $('#board').getAttribute('aria-label');
+const WORDS = window.WORDS, strips = $('#strips'), day = $('#day'), picker = $('#lang');
 let lang = 'en';
-const strips = $('#strips'), day = $('#day');
+/** the page's own typefaces have no letters for these: they use the device's */
+const PLAIN = ['ru', 'uk', 'ar', 'ja', 'ko', 'zh-Hans'];
 function setLang(next) {
   lang = next;
-  const T = lang === 'he' ? HE : EN, root = document.documentElement;
-  root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr'; document.title = T.title;
+  const T = WORDS[lang], root = document.documentElement;
+  root.lang = lang; root.dir = lang === 'he' || lang === 'ar' ? 'rtl' : 'ltr';
+  root.dataset.face = PLAIN.includes(lang) ? 'plain' : lang === 'he' ? 'bold' : 'game';
+  document.title = T.title; $('meta[name=description]').content = T.desc;
   $$('[data-t]').forEach((e) => { e.textContent = T[e.dataset.t]; });
   $('#board').setAttribute('aria-label', T.boardLabel);
-  const a = $('#lang'); a.textContent = lang === 'he' ? 'English' : 'עברית'; a.lang = a.hreflang = lang === 'he' ? 'en' : 'he'; a.href = lang === 'he' ? '#en' : '#he';
+  picker.value = lang; picker.setAttribute('aria-label', T.langLabel);
   $$('button', strips).forEach((b, k) => {
-    const name = WORLDS[k][lang === 'he' ? 1 : 0], from = k * 20 + 1, small = document.createElement('small');
-    small.textContent = lang === 'he' ? `שלבים ${from} עד ${from + 19}` : `Levels ${from} to ${from + 19}`;
-    $('span', b).textContent = name; $('b', b).replaceChildren(name, small); b.setAttribute('aria-label', name);
+    const small = document.createElement('small');
+    small.textContent = T.levels.replace('{a}', k * 20 + 1).replace('{b}', k * 20 + 20);
+    $('span', b).textContent = T.worlds[k]; $('b', b).replaceChildren(T.worlds[k], small); b.setAttribute('aria-label', T.worlds[k]);
   });
   setDay();
 }
+/** a language tag (he-IL, pt-PT, zh-CN, iw) as one of the page's languages, or undefined */
+const known = (tag) => { const base = String(tag).toLowerCase().split('-')[0]; return { iw: 'he', pt: 'pt-BR', zh: 'zh-Hans' }[base] ?? (Object.hasOwn(WORDS, base) ? base : undefined); };
+/** the language the link asks for (?lang=de), else the first of the visitor's own that the page has, else English */
+const firstLang = () => known(new URLSearchParams(location.search).get('lang') ?? '') ?? known(location.hash.slice(1)) ?? [...(navigator.languages ?? [navigator.language])].map(known).find(Boolean) ?? 'en';
 
 /* ---------------------------------------------------------------- the rules */
 const P = 4, HUE = ['#ff3b4e', '#ffc61a', '#2b9cff', '#a24bff', '#ffffff'];
@@ -308,7 +296,7 @@ $$('.demo').forEach(async (el, n) => {
 });
 
 /* ---------------------------------------------------------------- the ten worlds */
-strips.append(...WORLDS.map((_, k) => {
+strips.append(...WORDS.en.worlds.map((_, k) => {
   const b = document.createElement('button'), img = document.createElement('img');
   b.type = 'button'; b.setAttribute('aria-pressed', String(k === 0));
   img.src = `img/world-${String(k + 1).padStart(2, '0')}.webp`; img.alt = ''; img.loading = 'lazy'; img.width = 560; img.height = 995;
@@ -330,7 +318,7 @@ const band = $('.endless');
 function setDay() {
   const v = Number(day.value);
   band.style.setProperty('--p', String(v / 100));
-  $('#mood').textContent = MOODS[lang][v >= 100 ? 4 : v >= 86 ? 3 : v >= 58 ? 2 : v >= 30 ? 1 : 0];
+  $('#mood').textContent = WORDS[lang].mood[v >= 100 ? 4 : v >= 86 ? 3 : v >= 58 ? 2 : v >= 30 ? 1 : 0];
 }
 let held = still;
 day.addEventListener('input', () => { held = true; setDay(); });
@@ -359,6 +347,7 @@ const STORES = [['jp', /^Asia\/Tokyo$/], ['nz', /^Pacific\/(Auckland|Chatham)$/]
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '', store = STORES.find(([, z]) => z.test(zone))?.[0] ?? DEFAULT_STORE;
 $$('.store').forEach((a) => { a.href = `https://apps.apple.com/${store}/app/slide-lines/id6817081115`; });
 
-$('#lang').addEventListener('click', (e) => { e.preventDefault(); const next = lang === 'he' ? 'en' : 'he'; history.replaceState(null, '', `#${next}`); setLang(next); });
-setLang(location.hash === '#he' ? 'he' : 'en'); // English unless the link or the button asks for Hebrew
+picker.append(...Object.entries(WORDS).map(([code, w]) => Object.assign(new Option(w.name, code), { lang: code })));
+picker.addEventListener('change', () => { history.replaceState(null, '', `?lang=${picker.value}`); setLang(picker.value); });
+setLang(firstLang());
 }
