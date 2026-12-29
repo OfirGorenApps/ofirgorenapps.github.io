@@ -129,7 +129,7 @@ input::-moz-range-thumb{width:42px;height:42px;border-radius:50%;border:5px soli
 .rain i{position:absolute;top:-130px;background:center/contain no-repeat;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(1100px) rotate(var(--r))}}
 footer{background:var(--deep);color:#dccbff;padding:34px var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;font-size:16px}
-footer p{display:flex;flex-wrap:wrap;gap:6px 26px}footer a{padding-block:8px}footer a:hover{color:#fff}
+footer p{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px}.mail{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}footer a{padding-block:8px}footer a:hover{color:#fff}
 
 /* scripts the game's typefaces have no letters for: the device's own, heavier */
 html[data-face=plain]{--head:system-ui,sans-serif;--body:system-ui,sans-serif}
