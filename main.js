@@ -28,8 +28,8 @@ function setLang(next) {
 }
 /** a language tag (he-IL, pt-PT, zh-CN, iw) as one of the page's languages, or undefined */
 const known = (tag) => { const base = String(tag).toLowerCase().split('-')[0]; return { iw: 'he', pt: 'pt-BR', zh: 'zh-Hans' }[base] ?? (Object.hasOwn(WORDS, base) ? base : undefined); };
-/** the language the link asks for (?lang=de), else the first of the visitor's own that the page has, else English */
-const firstLang = () => known(new URLSearchParams(location.search).get('lang') ?? '') ?? known(location.hash.slice(1)) ?? [...(navigator.languages ?? [navigator.language])].map(known).find(Boolean) ?? 'en';
+/** English, unless the link asks for another language (?lang=de); the visitor changes it in the menu */
+const firstLang = () => known(new URLSearchParams(location.search).get('lang') ?? '') ?? known(location.hash.slice(1)) ?? 'en';
 
 /* ---------------------------------------------------------------- the rules */
 const P = 4, HUE = ['#ff3b4e', '#ffc61a', '#2b9cff', '#a24bff', '#ffffff'];
